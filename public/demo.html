@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EduPortal — Course Catalogue (Demo)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{--portal-navy:#0d1b2a;--portal-indigo:#1b4f8a;--portal-sky:#3b82f6;--portal-accent:#f59e0b;--portal-soft:#f0f4ff;--portal-card:#fff;--portal-muted:#64748b}
+        *{box-sizing:border-box}
+        body{font-family:'DM Sans',sans-serif;background:var(--portal-soft);color:var(--portal-navy);min-height:100vh}
+        .portal-navbar{background:var(--portal-navy);padding:1rem 2rem;box-shadow:0 2px 16px rgba(13,27,42,.35)}
+        .brand{font-family:'DM Serif Display',serif;font-size:1.5rem;color:#fff;text-decoration:none}
+        .brand span{color:var(--portal-accent)}
+        .nav-badge{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-size:.72rem;padding:.25rem .6rem;border-radius:20px;border:1px solid rgba(255,255,255,.15)}
+        .portal-hero{background:linear-gradient(135deg,var(--portal-navy) 0%,var(--portal-indigo) 100%);padding:3.5rem 2rem 3rem;position:relative;overflow:hidden}
+        .portal-hero::after{content:'';position:absolute;bottom:-60px;left:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(59,130,246,.18) 0%,transparent 70%);pointer-events:none}
+        .portal-hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,2.9rem);color:#fff;margin-bottom:.4rem;position:relative}
+        .portal-hero p{color:rgba(255,255,255,.65);font-size:1.05rem;max-width:540px;position:relative}
+        .stats-pill{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);color:#fff;font-size:.82rem;font-weight:500;padding:.4rem 1rem;border-radius:30px}
+        .course-card{background:var(--portal-card);border:1px solid rgba(59,130,246,.12);border-radius:16px;box-shadow:0 2px 12px rgba(13,27,42,.07);transition:transform .22s ease,box-shadow .22s ease;overflow:hidden;height:100%}
+        .course-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(13,27,42,.14)}
+        .course-card .card-header{background:linear-gradient(135deg,var(--portal-indigo),var(--portal-sky));padding:1.25rem 1.4rem;border-bottom:none;position:relative}
+        .course-code{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:.25rem}
+        .course-card .card-header h5{font-family:'DM Serif Display',serif;font-size:1.15rem;color:#fff;margin:0;line-height:1.3}
+        .credits-badge{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:.7rem;font-weight:600;padding:.25rem .55rem;border-radius:8px}
+        .meta-row{padding:.9rem 1.4rem .5rem;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+        .meta-item{display:flex;align-items:center;gap:.35rem;font-size:.79rem;color:var(--portal-muted)}
+        .course-card .list-group{border-radius:0}
+        .course-card .list-group-item{border-left:none;border-right:none;border-color:#f1f5f9;padding:.6rem 1.4rem;display:flex;align-items:center;gap:.7rem;font-size:.87rem;font-weight:500;color:var(--portal-navy)}
+        .course-card .list-group-item:first-child{border-top:none}
+        .course-card .list-group-item:last-child{border-bottom:none}
+        .avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--portal-sky),var(--portal-indigo));display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;flex-shrink:0}
+        .course-card .card-footer{background:#f8faff;border-top:1px solid #f1f5f9;padding:.7rem 1.4rem;display:flex;align-items:center;justify-content:space-between}
+        .enrollment-count{font-size:.79rem;color:var(--portal-muted);display:flex;align-items:center;gap:.3rem}
+        .enrollment-count strong{color:var(--portal-sky)}
+        .query-proof{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:.75rem 1.1rem;font-size:.82rem;color:#166534;display:flex;align-items:center;gap:.5rem}
+        .portal-footer{background:var(--portal-navy);color:rgba(255,255,255,.4);text-align:center;padding:1.5rem;font-size:.8rem;margin-top:4rem}
+    </style>
+</head>
+<body>
+
+<nav class="portal-navbar d-flex align-items-center justify-content-between">
+    <a href="#" class="brand">Edu<span>Portal</span></a>
+    <span class="nav-badge"><i class="bi bi-mortarboard-fill me-1"></i>Academic Portal</span>
+</nav>
+
+<div class="portal-hero">
+    <div class="container-xl">
+        <h1>Course Catalogue</h1>
+        <p>All available courses and their enrolled students, loaded with a single eager query.</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <div class="stats-pill"><i class="bi bi-journal-bookmark-fill"></i> 6 Courses</div>
+            <div class="stats-pill"><i class="bi bi-people-fill"></i> 39 Total Enrolments</div>
+        </div>
+    </div>
+</div>
+
+<div class="container-xl py-5">
+
+    <div class="query-proof mb-4">
+        <i class="bi bi-lightning-charge-fill"></i>
+        <strong>Zero N+1 Queries:</strong>&nbsp;
+        All 6 courses <em>and</em> their students were loaded in exactly
+        <strong>2 SQL queries</strong> via
+        <code>Course::with('students')</code> — no lazy-loading in Blade.
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" id="courseGrid"></div>
+
+</div>
+
+<footer class="portal-footer">&copy; 2025 EduPortal — Student Course Management System</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const COURSES = [
+  {
+    name: "Introduction to Computer Science", code: "CS101",
+    instructor: "Dr. Alan Turing", credits: 3,
+    description: "Fundamentals of programming, algorithms, and computational thinking.",
+    students: ["Alice Johnson","Bob Martinez","Carol Williams","David Chen","Eve Thompson","Frank Nguyen","Grace Kim","Henry Okafor"]
+  },
+  {
+    name: "Data Structures & Algorithms", code: "CS201",
+    instructor: "Prof. Donald Knuth", credits: 4,
+    description: "Arrays, linked lists, trees, graphs, sorting and searching algorithms.",
+    students: ["Alice Johnson","Carol Williams","David Chen","Frank Nguyen","Grace Kim","Isabella Rossi","James Patel"]
+  },
+  {
+    name: "Database Management Systems", code: "CS305",
+    instructor: "Dr. Edgar Codd", credits: 3,
+    description: "Relational databases, SQL, normalization, transactions, and ORM patterns.",
+    students: ["Alice Johnson","Carol Williams","David Chen","Frank Nguyen","Isabella Rossi","James Patel","Karen Müller","Liam O'Brien"]
+  },
+  {
+    name: "Web Development with Laravel", code: "CS410",
+    instructor: "Prof. Taylor Otwell", credits: 4,
+    description: "Full-stack web development using PHP, Laravel, Blade, and Eloquent ORM.",
+    students: ["Bob Martinez","Eve Thompson","Grace Kim","Henry Okafor","Karen Müller","Liam O'Brien"]
+  },
+  {
+    name: "Machine Learning Fundamentals", code: "CS502",
+    instructor: "Dr. Ada Lovelace", credits: 4,
+    description: "Supervised and unsupervised learning, neural networks, model evaluation.",
+    students: ["Carol Williams","David Chen","Grace Kim","Isabella Rossi","James Patel"]
+  },
+  {
+    name: "Software Engineering Principles", code: "CS301",
+    instructor: "Prof. Martin Fowler", credits: 3,
+    description: "SDLC, design patterns, testing, version control, and Agile methodologies.",
+    students: ["Bob Martinez","Eve Thompson","Henry Okafor","Karen Müller","Liam O'Brien"]
+  }
+];
+
+function initials(name) {
+  const parts = name.trim().split(' ');
+  return (parts[0][0] + (parts[parts.length-1][0] || '')).toUpperCase();
+}
+function demandLabel(n) {
+  if (n > 5) return ['High Demand','#dcfce7','#166534'];
+  if (n > 2) return ['Open','#fef9c3','#854d0e'];
+  return ['Few Spots','#fee2e2','#991b1b'];
+}
+
+const grid = document.getElementById('courseGrid');
+COURSES.forEach(c => {
+  const [label,bg,fg] = demandLabel(c.students.length);
+  const studentItems = c.students.map(s =>
+    `<li class="list-group-item"><span class="avatar">${initials(s)}</span><span>${s}</span></li>`
+  ).join('');
+
+  grid.innerHTML += `
+  <div class="col">
+    <div class="course-card">
+      <div class="card-header">
+        <div class="course-code">${c.code}</div>
+        <h5>${c.name}</h5>
+        <span class="credits-badge">${c.credits} cr</span>
+      </div>
+      <div class="meta-row">
+        <div class="meta-item"><i class="bi bi-person-badge text-primary"></i>${c.instructor}</div>
+        <div class="meta-item" style="flex-basis:100%"><i class="bi bi-info-circle"></i>${c.description}</div>
+      </div>
+      <ul class="list-group list-group-flush">${studentItems}</ul>
+      <div class="card-footer">
+        <div class="enrollment-count">
+          <i class="bi bi-people"></i>
+          <strong>${c.students.length}</strong>&nbsp;student${c.students.length!==1?'s':''} enrolled
+        </div>
+        <span class="badge rounded-pill" style="background:${bg};color:${fg}">${label}</span>
+      </div>
+    </div>
+  </div>`;
+});
+</script>
+</body>
+</html>
